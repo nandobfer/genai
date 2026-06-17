@@ -1,0 +1,40 @@
+services:
+  genai:
+    build: .
+    container_name: genai
+    restart: unless-stopped
+    environment:
+      PORT: ${PORT:-4007}
+      HOST: ${HOST:-0.0.0.0}
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongodb:27017/genai}
+      GENAI_API_KEY_PEPPER: ${GENAI_API_KEY_PEPPER:-change-me-for-production}
+      OPENCODE_DEFAULT_MODEL: ${OPENCODE_DEFAULT_MODEL:-google/gemini-2.5-flash}
+      OPENCODE_WORKDIR: ${OPENCODE_WORKDIR:-/app/workdir}
+      OPENCODE_SERVER_ENABLED: ${OPENCODE_SERVER_ENABLED:-true}
+      OPENCODE_SERVER_HOST: ${OPENCODE_SERVER_HOST:-127.0.0.1}
+      OPENCODE_SERVER_PORT: ${OPENCODE_SERVER_PORT:-4096}
+      OPENCODE_SERVER_URL: ${OPENCODE_SERVER_URL:-http://127.0.0.1:4096}
+      OPENCODE_SERVER_START_TIMEOUT_MS: ${OPENCODE_SERVER_START_TIMEOUT_MS:-15000}
+      REQUEST_TIMEOUT_MS: ${REQUEST_TIMEOUT_MS:-120000}
+      MAX_CONCURRENCY: ${MAX_CONCURRENCY:-1}
+      MAX_PROMPT_CHARS: ${MAX_PROMPT_CHARS:-50000}
+      LOG_PREVIEW_CHARS: ${LOG_PREVIEW_CHARS:-500}
+      BODY_LIMIT_BYTES: ${BODY_LIMIT_BYTES:-1048576}
+      GENAI_INSIDE_CONTAINER: "true"
+    ports:
+      - "127.0.0.1:4007:4007"
+    volumes:
+      - ${OPENCODE_DATA_HOST_PATH:-/home/burgos/.local/share/opencode}:/home/node/.local/share/opencode
+      - ${OPENCODE_CONFIG_HOST_PATH:-/home/burgos/.config/opencode}:/home/node/.config/opencode
+      - ${OPENCODE_CACHE_HOST_PATH:-/home/burgos/.cache/opencode}:/home/node/.cache/opencode
+      - ${OPENCODE_STATE_HOST_PATH:-/home/burgos/.local/state/opencode}:/home/node/.local/state/opencode
+      - genai-workdir:/app/workdir
+    networks:
+      - mongodb-network
+
+volumes:
+  genai-workdir:
+
+networks:
+  mongodb-network:
+    external: true

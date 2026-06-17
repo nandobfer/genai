@@ -1,0 +1,35 @@
+{
+  "name": "genai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.4.0",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "create-api-key": "tsx scripts/create-api-key.ts",
+    "list-api-keys": "tsx scripts/list-api-keys.ts",
+    "usage-report": "tsx scripts/usage-report.ts",
+    "test-generate": "tsx scripts/test-generate.ts"
+  },
+  "dependencies": {
+    "@fastify/helmet": "^13.0.2",
+    "@fastify/rate-limit": "^10.3.0",
+    "dotenv": "^17.4.2",
+    "execa": "^9.6.0",
+    "fastify": "^5.6.2",
+    "mongodb": "^6.21.0",
+    "nanoid": "^5.1.6",
+    "pino": "^10.1.0",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.14"
+  }
+}
